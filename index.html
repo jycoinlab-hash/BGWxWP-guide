@@ -24,13 +24,13 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </style></head><body><main>
 <h1>Bitget Wallet 新手指南</h1>
 <div id="deck"></div>
-<nav><button id="prev" aria-label="上一頁">←</button><span id="num">1 / 10</span><button id="next" aria-label="下一頁">→</button></nav>
+<nav><button id="prev" aria-label="上一頁">←</button><span id="num">1 / 17</span><button id="next" aria-label="下一頁">→</button></nav>
 <div id="thumbs"></div>
 </main>
 <script>{
-const n=10,src=i=>'s/p-'+String(i+1).padStart(2,'0')+'.jpg';
+const n=17,src=i=>'s/p-'+String(i+1).padStart(2,'0')+'.jpg';
 const deck=document.getElementById('deck'),th=document.getElementById('thumbs'),num=document.getElementById('num');
-deck.innerHTML=Array.from({length:n},(_,i)=>`<figure id="p${i+1}"><img src="${src(i)}" alt="第 ${i+1} 頁" ${i>1?'loading="lazy"':''}>${i===6?'<a class="ig" href="https://www.instagram.com/reel/DY9fpipstwP/" target="_blank" rel="noopener" aria-label="在 Instagram 看影片"></a>':''}</figure>`).join('');
+deck.innerHTML=Array.from({length:n},(_,i)=>`<figure id="p${i+1}"><img src="${src(i)}" alt="第 ${i+1} 頁" ${i>1?'loading="lazy"':''}>${i===11?'<a class="ig" href="https://www.instagram.com/reel/DY9fpipstwP/" target="_blank" rel="noopener" aria-label="在 Instagram 看影片"></a>':''}</figure>`).join('');
 th.innerHTML=Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-label="跳到第 ${i+1} 頁"><img src="${src(i)}" alt="" loading="lazy"></button>`).join('');
 let cur=0;
 const go=i=>{i=Math.max(0,Math.min(n-1,i));deck.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
