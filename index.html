@@ -28,9 +28,9 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 <div id="thumbs"></div>
 </main>
 <script>{
-const n=17,src=i=>'s/p-'+String(i+1).padStart(2,'0')+'.jpg';
+const n=17,src=i=>'s/p-'+String(i+1).padStart(2,'0')+'.jpg?v=20261230b';
 const deck=document.getElementById('deck'),th=document.getElementById('thumbs'),num=document.getElementById('num');
-deck.innerHTML=Array.from({length:n},(_,i)=>`<figure id="p${i+1}"><img src="${src(i)}" alt="第 ${i+1} 頁" ${i>1?'loading="lazy"':''}>${i===11?'<a class="ig" href="https://www.instagram.com/reel/DY9fpipstwP/" target="_blank" rel="noopener" aria-label="在 Instagram 看影片"></a>':''}</figure>`).join('');
+deck.innerHTML=Array.from({length:n},(_,i)=>`<figure id="p${i+1}"><img src="${src(i)}" alt="第 ${i+1} 頁" ${i>1?'loading="lazy"':''}>${i===10?'<a class="ig" href="https://www.instagram.com/reel/DY9fpipstwP/" target="_blank" rel="noopener" aria-label="在 Instagram 看影片"></a>':''}</figure>`).join('');
 th.innerHTML=Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-label="跳到第 ${i+1} 頁"><img src="${src(i)}" alt="" loading="lazy"></button>`).join('');
 let cur=0;
 const go=i=>{i=Math.max(0,Math.min(n-1,i));deck.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
